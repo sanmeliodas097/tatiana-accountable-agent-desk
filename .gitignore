@@ -1,0 +1,24 @@
+# Tatiana — Accountable Agent Desk (Concordium Trusted Agents hackathon)
+# NEVER commit a real .env, key file, seed, or receipt store.
+
+# Dependencies (reinstall with `npm install` in app/ and chain/)
+node_modules/
+
+# Local config with real values (copy from app/.env.example)
+.env
+app/.env
+
+# Wallet / key material (testnet or otherwise)
+*.export
+*.key
+*.pem
+config/
+key.json
+**/*.export
+
+# Local receipt store (per-deployment proof; the canonical proof is docs/E2E-PROOF.md)
+app/data/receipts.json
+
+# OS / editor noise
+.DS_Store
+Thumbs.db

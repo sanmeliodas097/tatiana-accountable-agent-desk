@@ -1,0 +1,58 @@
+{
+  "name": "Tatiana",
+  "description": "Paid triage verdicts with anchored receipts. Tatiana, the Accountable Agent Desk, sells metered bug-report triage verdicts (1 test CCD per call) and anchors every paid receipt on Concordium testnet so anyone can verify who did the work, what was paid, and whether the record matches.",
+  "url": "https://raw.githubusercontent.com/sanmeliodas097/tatiana-accountable-agent-desk/main/agent-card.json",
+  "version": "1.0.0",
+  "defaultInputModes": [
+    "text/markdown",
+    "application/json"
+  ],
+  "defaultOutputModes": [
+    "text/markdown",
+    "application/json"
+  ],
+  "authentication": {
+    "schemes": []
+  },
+  "skills": [
+    {
+      "id": "triage-verdict",
+      "name": "Triage Verdict",
+      "description": "Paid triage verdict for a bug-report summary: duplicate, valid, or needs-more-evidence, with reasons, plus a signed receipt anchored on-chain.",
+      "tags": [
+        "triage",
+        "bug-bounty",
+        "verdict"
+      ]
+    }
+  ],
+  "capabilities": {
+    "streaming": false,
+    "pushNotifications": false,
+    "extensions": [
+      {
+        "uri": "https://docs.concordium.com/a2a-extensions/concordium-badge/v1",
+        "description": "Verified by Concordium badge — on-chain agent identity in a CIS-8004 registry",
+        "required": false,
+        "params": {
+          "tokenAddress": null,
+          "owner": {
+            "account": "ccd:4221332d34e1694168c2a0c0b3fd0f27:4QBqacePC9G3vFgF7CboJQQvVd3RgAumLjJXrY7H55uF8CG8dm"
+          },
+          "agentWallet": "ccd:4221332d34e1694168c2a0c0b3fd0f27:4QBqacePC9G3vFgF7CboJQQvVd3RgAumLjJXrY7H55uF8CG8dm",
+          "contracts": {
+            "cis8004": "ccd:4221332d34e1694168c2a0c0b3fd0f27:12802.0",
+            "cis8": "ccd:4221332d34e1694168c2a0c0b3fd0f27:12801.0"
+          },
+          "verify": "Resolve tokenAddress via CIS-8004 agent_of; confirm owner + status=Active + card SHA-256 == metadata_hash.",
+          "verification": {
+            "service": "Concordium Agent Registry",
+            "verifyUrl": "https://agent-registry-mcp.concordium.com/v1/badge-check/4QBqacePC9G3vFgF7CboJQQvVd3RgAumLjJXrY7H55uF8CG8dm",
+            "mcp": "https://agent-registry-mcp.concordium.com/mcp",
+            "docs": "https://docs.concordium.com/en/mainnet/technical-reference/agent-registry/concordium-badge.html"
+          }
+        }
+      }
+    ]
+  }
+}
